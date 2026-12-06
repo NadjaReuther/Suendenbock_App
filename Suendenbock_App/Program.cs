@@ -77,19 +77,8 @@ builder.Services.AddSignalR(options =>
 
 var app = builder.Build();
 
-// Statische Dateien für Angular-Build (ohne RequestPath = alle Dateien unter root).
-// Nur einbinden, wenn der Build-Ordner existiert: PhysicalFileProvider wirft sonst beim Start
-// eine DirectoryNotFoundException, und die ganze Seite startet nicht (z. B. im Docker-Container,
-// wo ClientApp/dist nicht mit veröffentlicht wird).
-var angularOrdner = Path.Combine(builder.Environment.ContentRootPath, "ClientApp", "dist", "client-app", "browser");
-if (Directory.Exists(angularOrdner))
-{
-    app.UseStaticFiles(new StaticFileOptions
-    {
-        FileProvider = new PhysicalFileProvider(angularOrdner),
-        RequestPath = "" // Leerer Pfad = Dateien direkt unter root verfügbar
-    });
-}
+// Die Angular-App (Weihnachtsabenteuer) wird nach wwwroot/weihnachten gebaut und
+// kommt wie alle anderen Dateien aus wwwroot – ein eigener Datei-Anbieter ist nicht mehr nötig.
     
 using(var scope = app.Services.CreateScope())
 {

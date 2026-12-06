@@ -9,11 +9,8 @@ namespace Suendenbock_App.Controllers
         [HttpGet]
         public IActionResult AdventCalendar()
         {
-            return PhysicalFile(
-                Path.Combine(Directory.GetCurrentDirectory(),
-                "ClientApp/dist/client-app/browser/index.html"),
-                "text/html"
-            );
+            // Die Angular-App läuft in Player/Weihnachtenuebersicht (mit Antiforgery-Token)
+            return RedirectToAction("Weihnachtenuebersicht", "Player");
         }
     }
 }

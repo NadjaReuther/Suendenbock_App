@@ -8,7 +8,9 @@
 <head>
     <meta charset="utf-8">
     <title>Weihnachtsabenteuer</title>
-    <base href="/">
+    @* Angular nutzt Hash-Routing (…/Weihnachtenuebersicht#/kalender). Die Basis muss diese Seite sein,
+       sonst schreibt Angular die Adresse auf "/#/…" um und ein Neuladen landet auf der Startseite. *@
+    <base href="@Url.Action("Weihnachtenuebersicht", "Player")">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <style>
@@ -27,7 +29,9 @@
     <app-root></app-root>
 
     <!-- Angular Scripts -->
-    <script src="/polyfills-FFHMD2TL.js" type="module"></script>
-    <script src="/main-IWYGPDJM.js" type="module"></script>
+    @* Gebaut mit "npm run build" im Ordner ClientApp, landet in wwwroot/weihnachten.
+       asp-append-version hängt einen Prüfwert an, damit der Browser nach jedem Build die neue Datei lädt. *@
+    <script src="~/weihnachten/polyfills.js" type="module" asp-append-version="true"></script>
+    <script src="~/weihnachten/main.js" type="module" asp-append-version="true"></script>
 </body>
 </html>
