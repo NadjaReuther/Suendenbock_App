@@ -60,6 +60,8 @@ builder.Services.AddScoped<IAchievementService, AchievementService>();
 builder.Services.AddScoped<GameService>();
 // Push Notification Service
 builder.Services.AddScoped<IPushNotificationService, PushNotificationService>();
+// KKB – Kaiserliche Kronenbank
+builder.Services.AddScoped<BankService>();
 // Tägliche Erinnerungen (Monatsbeitrag, später Termine)
 builder.Services.AddHostedService<ReminderBackgroundService>();
 
@@ -119,6 +121,9 @@ using (var scope = app.Services.CreateScope())
     AchievementSeeder.SeedAchievements(context);
     await GameDataSeeder.SeedGameDataAsync(context);
     await WeatherDataSeeder.SeedWeatherData(context);
+    // KKB: Konten aus dem Bank-Blatt anlegen bzw. Inhaber nachtragen
+    try { await BankSeeder.SeedAsync(context, scope.ServiceProvider.GetRequiredService<ILogger<Program>>()); }
+    catch (Exception ex) { scope.ServiceProvider.GetRequiredService<ILogger<Program>>().LogError(ex, "KKB-Seeder fehlgeschlagen"); }
 }
 
 // Configure the HTTP request pipeline.

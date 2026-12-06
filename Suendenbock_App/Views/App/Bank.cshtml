@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Bank";
+    var istAdmin = ViewBag.IstAdmin as bool? ?? false;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/bank.css" asp-append-version="true" />
+}
+
+@* KKB – Kaiserliche Kronenbank. Inhalt baut wwwroot/js/bank.js aus /api/bank/zustand. *@
+<div id="kkbToken" hidden>@Html.AntiForgeryToken()</div>
+<div class="kkb" id="kkb" aria-live="polite"></div>
+
+@section Scripts {
+    @if (istAdmin)
+    {
+        <script src="~/js/bank-admin.js" asp-append-version="true"></script>
+    }
+    <script src="~/js/bank.js" asp-append-version="true"></script>
+}

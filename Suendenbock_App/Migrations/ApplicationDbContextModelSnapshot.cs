@@ -12452,6 +12452,451 @@ namespace Suendenbock_App.Migrations
                 {
                     b.Navigation("FollowingQuests");
                 });
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankAntrag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AntragstellerCharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AntragstellerName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("AntragstellerUserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Art")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Betrag")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("DauerauftragAlt")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("DauerauftragDaten")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<int?>("DauerauftragId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EntschiedenAm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EntschiedenVonName")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("EntschiedenVonUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("ErstelltAm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("KontoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ZielKontoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ZielName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Zweck")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KontoId");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("BankAntraege");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankBriefGelesen", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BriefKey")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "BriefKey")
+                        .IsUnique();
+
+                    b.ToTable("BankBriefeGelesen");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankBuchung", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Betrag")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("Einnahme")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("ErstelltAm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ErstelltVonUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("KontoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Spieldatum")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("StornoVonId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KontoId");
+
+                    b.ToTable("BankBuchungen");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankDauerauftrag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Betrag")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Datum")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Empfaenger")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("EmpfaengerIban")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<bool>("Jaehrlich")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("KontoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Referenz")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("Tag")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KontoId");
+
+                    b.ToTable("BankDauerauftraege");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankEinstellung", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Jahr")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Monat")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Tag")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BankEinstellungen");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankKategorie", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Einnahme")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Kategorie")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<int>("KontoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KontoId", "Einnahme", "Text")
+                        .IsUnique();
+
+                    b.ToTable("BankKategorien");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankKonto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Anmerkung")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Art")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ErstelltAm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Geschlossen")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("GuildId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("InhaberHinweis")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Innung")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Nummer")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("PasswortHash")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("ProAbo")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Sparbetrag")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GuildId");
+
+                    b.HasIndex("Innung", "Nummer")
+                        .IsUnique();
+
+                    b.ToTable("BankKonten");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankKontoInhaber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KontoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId");
+
+                    b.HasIndex("KontoId", "CharacterId")
+                        .IsUnique();
+
+                    b.ToTable("BankKontoInhaber");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankNachricht", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Betreff")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("CharacterId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ErstelltAm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Gelesen")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Positiv")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("BankNachrichten");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankAntrag", b =>
+                {
+                    b.HasOne("Suendenbock_App.Models.Domain.Bank.BankKonto", "Konto")
+                        .WithMany()
+                        .HasForeignKey("KontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Konto");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankBuchung", b =>
+                {
+                    b.HasOne("Suendenbock_App.Models.Domain.Bank.BankKonto", "Konto")
+                        .WithMany("Buchungen")
+                        .HasForeignKey("KontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Konto");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankDauerauftrag", b =>
+                {
+                    b.HasOne("Suendenbock_App.Models.Domain.Bank.BankKonto", "Konto")
+                        .WithMany("Dauerauftraege")
+                        .HasForeignKey("KontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Konto");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankKonto", b =>
+                {
+                    b.HasOne("Suendenbock_App.Models.Domain.Guild", "Guild")
+                        .WithMany()
+                        .HasForeignKey("GuildId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Guild");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankKontoInhaber", b =>
+                {
+                    b.HasOne("Suendenbock_App.Models.Domain.Bank.BankKonto", "Konto")
+                        .WithMany("Inhaber")
+                        .HasForeignKey("KontoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Suendenbock_App.Models.Domain.Character", "Character")
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Konto");
+
+                    b.Navigation("Character");
+                });
+
+            modelBuilder.Entity("Suendenbock_App.Models.Domain.Bank.BankKonto", b =>
+                {
+                    b.Navigation("Buchungen");
+
+                    b.Navigation("Dauerauftraege");
+
+                    b.Navigation("Inhaber");
+                });
 #pragma warning restore 612, 618
         }
     }

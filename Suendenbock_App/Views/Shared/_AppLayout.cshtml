@@ -1,6 +1,7 @@
 @{
     var tab = ViewBag.AppTab as string ?? "";
     var unread = ViewBag.AppUnreadMessages as int? ?? 0;
+    var bankOffen = ViewBag.AppBankOffen as int? ?? 0;
     string On(string t) => tab == t ? "on" : "";
 }
 <!DOCTYPE html>
@@ -79,6 +80,13 @@
                 @if (unread > 0)
                 {
                     <span class="badge" aria-label="@unread ungelesen">@(unread > 9 ? "9+" : unread.ToString())</span>
+                }
+            </a>
+            <a href="/App/Bank" class="@On("bank")">
+                <span class="ms">account_balance</span>Bank
+                @if (bankOffen > 0)
+                {
+                    <span class="badge" aria-label="@bankOffen neu">@(bankOffen > 9 ? "9+" : bankOffen.ToString())</span>
                 }
             </a>
         </div>

@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "KKB · Bank-Verwaltung";
+}
+@section Styles {
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="~/css/bank.css" asp-append-version="true" />
+}
+
+@* KKB – Bank-Verwaltung für die Spielleitung. Inhalt baut wwwroot/js/bank-admin.js aus /api/bank/admin/zustand. *@
+<div id="kkbToken" hidden>@Html.AntiForgeryToken()</div>
+<div class="kkb kkb-web">
+    <div class="wtitle">
+        <h1>Kaiserliche Kronenbank · Verwaltung</h1>
+        <p class="muted">Alle Konten, Buchungen, Daueraufträge und Freigaben. Die Spieler sehen ihre Konten in der App unter <a class="lnk" href="/App/Bank">Bank</a>.</p>
+    </div>
+    <div id="kkbAdminWeb"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/bank-admin.js" asp-append-version="true"></script>
+}
