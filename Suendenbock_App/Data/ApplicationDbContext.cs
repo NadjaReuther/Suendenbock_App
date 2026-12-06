@@ -822,6 +822,11 @@ namespace Suendenbock_App.Data
             // HESPARIS (Akademie-Welt)
             // ===============================
             Hesparis.HesparisModell.Konfigurieren(builder);
+
+            // ===============================
+            // KKB – Kaiserliche Kronenbank
+            // ===============================
+            BankModellKonfigurieren(builder);
         }
     }
 }

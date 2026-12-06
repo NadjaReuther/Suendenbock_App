@@ -865,6 +865,21 @@ namespace Suendenbock_App.Controllers
         }
 
         // ================================================================
+        // BANK (KKB – Kaiserliche Kronenbank)
+        // ================================================================
+
+        // GET /App/Bank – Inhalt kommt per JSON aus /api/bank (wwwroot/js/bank.js)
+        public async Task<IActionResult> Bank()
+        {
+            var user = await GetUserAsync();
+            if (user == null) return Challenge();
+            await SetShellAsync(user, "bank");
+            ViewData["Title"] = "Bank";
+            ViewBag.IstAdmin = User.IsInRole("Gott");
+            return View();
+        }
+
+        // ================================================================
         // Hilfen
         // ================================================================
 
@@ -905,6 +920,10 @@ namespace Suendenbock_App.Controllers
                 .CountAsync(m => !m.IsRead && !m.IsDeletedByReceiver &&
                                  (m.ReceiverUserId == user.Id ||
                                   (m.ReceiverCharacterId != null && myCharacterIds.Contains(m.ReceiverCharacterId.Value))));
+
+            // KKB: offene Freigaben und ungelesene Bank-Briefe (Punkt am Bank-Tab)
+            try { ViewBag.AppBankOffen = await BankService.OffenAsync(_context, user.Id, User.IsInRole("Gott")); }
+            catch (Exception ex) { _logger.LogWarning(ex, "KKB-Zähler nicht verfügbar"); ViewBag.AppBankOffen = 0; }
         }
 
         private static string DisplayName(ApplicationUser user) =>

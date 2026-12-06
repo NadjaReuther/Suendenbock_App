@@ -95,6 +95,16 @@
 }
 
 
+<!-- KKB – Kaiserliche Kronenbank: Verwaltung für die Spielleitung -->
+@if (isGott)
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Bank" asp-action="Verwaltung">
+            🏦 KKB
+        </a>
+    </li>
+}
+
 <!-- Versammlungshalle: Für alle außer Gäste -->
 @if (!isGast && (controller != "Community" || action == "NotificationSettings"))
 {
